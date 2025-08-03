@@ -6,6 +6,7 @@ import store from './utils/store';
 import { BrowserRouter, Route, Routes } from 'react-router';
 import MainContainer from './components/MainContainer';
 import WatchContainer from './components/WatchContainer';
+import SearchResults from './components/SearchResults';
 
 
 const AppRouter = () => {
@@ -15,6 +16,7 @@ const AppRouter = () => {
         <Route path='/' element={<Body />} >
           <Route path='/' element={<MainContainer />} />
           <Route path='/watch' element={<WatchContainer />} />
+          <Route path='/results' element={<SearchResults />} />
         </Route>
       </Routes>
     </BrowserRouter>
@@ -24,10 +26,7 @@ function App() {
 
   return (
     <Provider store={store}>
-      <div>
-        <Header />
-        <AppRouter/>
-      </div>
+      <AppRouter/>
     </Provider>
   );
 }

@@ -3,7 +3,7 @@ import { YOUTUBE_URL } from "../utils/constants";
 import VideoCard from "./VideoCard";
 import { Link } from "react-router";
 
-const VideoContainer = () => {
+const VideoContainer = ({videoData}) => {
 
     const [videos, setVideos] = useState([]);
     const getVideos = async() => {
@@ -13,8 +13,12 @@ const VideoContainer = () => {
     }
 
     useEffect(()=> {
-        getVideos();
-    }, []);
+        if(videoData) {
+            setVideos(videoData);
+        } else {
+            getVideos();
+        }
+    }, [videoData]);
 
     return (
         <div className="flex flex-wrap">
